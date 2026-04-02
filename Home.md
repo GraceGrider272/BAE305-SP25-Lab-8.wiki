@@ -62,8 +62,8 @@ The system was tuned iteratively. We started with a low Proportional gain ($K_p$
 | :--- | :--- | :--- | :--- | :--- |
 | **1** | 2.0 | 0.0 | 0.0 | **Underdamped:** Very slow to reach the setpoint; significant "lag" in response. |
 | **2** | 5.0 | 0.0 | 0.0 | **Overshoot:** Reached setpoint quickly but surged past it, causing jerky movements. |
-| **3** | 5 | 11 | 0.0 | **Almost there:** Approached with some noticeable oscillation. |
-| **4** | 3.85 | 13 | 2 | **Final Calibration:** Optimal balance for high-speed wall following. |
+| **3** | 5.0 | 11.0 | 0.0 | **Almost there:** Approached with some noticeable oscillation. |
+| **4** | 3.85 | 13.0 | 2.0 | **Final Calibration:** Optimal balance for high-speed wall following. |
 
 ### Modified Code Implementation
 To achieve the **Wall Follower** goal (Part 3), the code was updated to utilize differential motor speeds. Instead of moving both wheels at a fixed speed, the PID `output` was used to offset the base speed of the left and right motors independently.
