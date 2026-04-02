@@ -25,7 +25,11 @@ This section provides the engineering documentation required to replicate the co
 ### System Schematics & Logic
 The system follows a closed-loop feedback design where the ultrasonic sensor constantly feeds the "Measurement" back into the PID algorithm to adjust the motor "Output."
 
-> **[Insert Link to Schematic Image or Photo Here]**
+<figure>
+
+![IMG_9646](https://github.com/user-attachments/assets/ff9d33c1-eb24-403b-8d4a-09c03da4905e)
+*Figure 1: Photo showing the side of the completed robot assembly*
+
 
 ### Provided Code Framework
 The following code snippet demonstrates the initialization of the PID controller using pointers for the setpoint, measurement, and output variables:
