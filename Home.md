@@ -61,6 +61,7 @@ The system was tuned iteratively. We started with a low Proportional gain ($K_p$
 <figure>
 
 <img width="400" height="475" alt="image" src="https://github.com/user-attachments/assets/cb859434-4188-45f6-b53a-f85b6155b420" />
+
 *Figure 2: The robot assembly in motion in reference to the wall*
 
 | Trial | $K_p$ | $K_i$ | $K_d$ | Observed Robot Behavior |
