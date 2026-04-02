@@ -46,6 +46,7 @@ void setup() {
   myPID.SetMode(AUTOMATIC);
 }
 ```
+---
 
 ##  Results
 This section details the empirical data collected during PID tuning and the final implementation of the differential steering logic.
@@ -70,9 +71,12 @@ To achieve the **Wall Follower** goal (Part 3), the code was updated to utilize 
  CODE HERE
 ```
 
+---
 
 ##  Discussion
 The PID controller allowed the robot to behave much more "human-like" in its movements compared to a simple ON/OFF switch logic. By adjusting the Proportional gain, we controlled the aggressiveness of the response. We found that adding Derivative gain was crucial for the Wall Follower part of the lab because it predicted the robot's approach speed, preventing it from crashing into the wall during high-speed maneuvers.
+
+---
 
 ##  Conclusion
 This lab highlighted the practical application of 17th-century control theory in modern robotics. We successfully implemented a feedback loop that allowed for autonomous distance maintenance. The most critical takeaway was understanding how to map a 0–255 PID output into a -255 to 255 motor speed range to allow for both forward and backward correction. Our final design met all criteria, maintaining the setpoint distance even while the robot moved at its maximum stable velocity.
