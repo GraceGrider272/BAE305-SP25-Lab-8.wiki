@@ -15,19 +15,19 @@ The work performed involved integrating the `PID_v2` library into our Arduino en
 ##  Methods and Tests
 This section provides the engineering documentation required to replicate the control system and hardware setup.
 
-### 2.1 Instruments and Components
+### Instruments and Components
 * **Microcontroller:** Arduino RedBoard
 * **Sensor:** HC-SR04 Ultrasonic Sensor
 * **Actuators:** Dual DC Motors with Motor Driver
 * **Power:** 4xAA Battery Pack
 * **Software:** Arduino IDE with `PID_v2` Library
 
-### 2.2 System Schematics & Logic
+### System Schematics & Logic
 The system follows a closed-loop feedback design where the ultrasonic sensor constantly feeds the "Measurement" back into the PID algorithm to adjust the motor "Output."
 
 > **[Insert Link to Schematic Image or Photo Here]**
 
-### 2.3 Provided Code Framework
+### Provided Code Framework
 The following code snippet demonstrates the initialization of the PID controller using pointers for the setpoint, measurement, and output variables:
 
 ```cpp
@@ -50,7 +50,7 @@ void setup() {
 ##  Results
 This section details the empirical data collected during PID tuning and the final implementation of the differential steering logic.
 
-### 3.1 PID Tuning and Observations
+### PID Tuning and Observations
 The system was tuned iteratively. We started with a low Proportional gain ($K_p$) and gradually introduced Integral ($K_i$) and Derivative ($K_d$) terms to minimize steady-state error and oscillation. The target setpoint was 20 cm.
 
 | Trial | $K_p$ | $K_i$ | $K_d$ | Observed Robot Behavior |
@@ -60,7 +60,7 @@ The system was tuned iteratively. We started with a low Proportional gain ($K_p$
 | **3** | [Val] | [Val] | [Val] | **Almost there** Approached with some noticeable oscillation. |
 | **4** | [Val] | [Val] | [Val] | **Final Calibration:** Optimal balance for high-speed wall following. |
 
-### 3.2 Modified Code Implementation
+### Modified Code Implementation
 To achieve the **Wall Follower** goal (Part 3), the code was updated to utilize differential motor speeds. Instead of moving both wheels at a fixed speed, the PID `output` was used to offset the base speed of the left and right motors independently.
 
 
