@@ -45,6 +45,7 @@ void setup() {
   myPID.SetTunings(Kp, Ki, Kd);
   myPID.SetMode(AUTOMATIC);
 }
+```
 
 ##  Results
 This section details the empirical data collected during PID tuning and the final implementation of the differential steering logic.
@@ -65,8 +66,9 @@ To achieve the **Wall Follower** goal (Part 3), the code was updated to utilize 
 
 
 **Final Controller Logic:**
-''' CODE HERE
-
+```
+ CODE HERE
+```
 
 
 ##  Discussion
