@@ -360,12 +360,19 @@ void parseData() {
 
 ##  Discussion
 
-### Note to Self for Grace: this is the point I got to for review 
+The PID controller enabled the robot to behave much more smoothly and predictably than a simple ON/OFF control strategy. Instead of abrupt movements, the system continuously adjusted motor speeds based on the calculated error, resulting in more controlled motion. 
 
-The PID controller allowed the robot to behave much more "human-like" in its movements compared to a simple ON/OFF switch logic. By adjusting the Proportional gain, we controlled the aggressiveness of the response. We found that adding Derivative gain was crucial for the Wall Follower part of the lab because it predicted the robot's approach speed, preventing it from crashing into the wall during high-speed maneuvers.
+By adjusting the proportional gain ($K_p$), we controlled the aggressiveness of the system response. Higher values of $K_p$ increase responsiveness but also introduce overshoot, as observed during early tuning trials. The addition of integral gain ($K_i$) helped reduce steady-state error, allowing the robot to maintain the desired distance from the wall more accurately. 
+
+We found that adding derivative gain ($K_d$) was crucial for the wall-following portion of the lab. The derivative term captured the rate of change of the error, effectively predicting the robot's approach speed. This reduced oscillations and prevented the robot from colliding with the wall during rapid movements. 
+
+Overall, the results demonstrate that proper tuning of all three PID parameters is necessary to achieve a stable and responsive control system, particularly in dynamic tasks such as wall following. 
  
-
 ---
 
 ##  Conclusion
-This lab highlighted the practical application of 17th-century control theory in modern robotics. We successfully implemented a feedback loop that allowed for autonomous distance maintenance. The most critical takeaway was understanding how to map a 0–255 PID output into a -255 to 255 motor speed range to allow for both forward and backward correction. Our final design met all criteria, maintaining the setpoint distance even while the robot moved at its maximum stable velocity.
+This lab demonstrated the practical application of classical control theory in a modern robotic system. A PID-based feedback loop was successfully implemented, allowing the robot to autonomously maintain a desired distance from an object. 
+
+The most critical takeaway was understanding how to map the PID output range (0-225) to a motor speed range of -225 to 225, enabling both forward and backward motion for effective error correction. This mapping was essential for achieving smooth and responsive control of the system. 
+
+The final design met all performance criteria, maintaining the setpoint distance while operating at its maximum stable velocity with minimal oscillation and consistent behavior. 
