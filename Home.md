@@ -1,7 +1,7 @@
 # Lab 8: Take Control – The PID Feedback Controller
 
 **Date:** April 6, 2026  
-**Group Members:** Logen Dykes, Grace Grider
+**Group Members:** Logen Dykes, Katelyn Grider
 
 ---
 
