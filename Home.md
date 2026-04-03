@@ -6,9 +6,9 @@
 ---
 
 ##  Introduction
-The objective of this laboratory was to design and implement a **Proportional-Integral-Derivative (PID)** control system to manage a robot's distance from an object. By using an **ultrasonic distance sensor** as the primary feedback mechanism and DC motors as actuators, we developed a system that calculates the error between a target setpoint and the measured distance. 
+The objective of this lab was to design and implement a Proportional-Integral-Derivative (PID) control system to regulate a robot's distance from an object. Using an ultrasonic distance sensor as the main feedback device and DC motors as actuators, we created a system that computes the error between a target setpoint and the measured distance.
 
-The work performed involved integrating the `PID_v2` library into our Arduino environment, tuning control parameters ($K_p$, $K_i$, $K_d$), and expanding the logic to handle a "Wall Follower" navigation task. The project successfully resulted in a robot that maintains a stable distance and can navigate parallel to a wall with minimal oscillation.
+The work involved integrating the `PID_v2` library into our Arduino setup, tuning the control parameters ($K_p$, $K_i$, $K_d$), and expanding the logic to perform a "wall follower" navigation task. The project successfully resulted in a robot that maintains a stable distance and moves parallel to a wall with minimal oscillation.
 
 ---
 
@@ -16,19 +16,18 @@ The work performed involved integrating the `PID_v2` library into our Arduino en
 This section provides the engineering documentation required to replicate the control system and hardware setup.
 
 ### Instruments and Components
-* **Microcontroller:** Arduino RedBoard
-* **Sensor:** HC-SR04 Ultrasonic Sensor
-* **Actuators:** Dual DC Motors with Motor Driver
-* **Power:** 4xAA Battery Pack
-* **Software:** Arduino IDE with `PID_v2` Library
+* Microcontroller: Arduino RedBoard
+* Sensor: HC-SR04 Ultrasonic Sensor
+* Actuators: Dual DC Motors with Motor Driver
+* Power: 4xAA Battery Pack
+* Software: Arduino IDE with `PID_v2` Library
 
 ### System Schematics & Logic
-The system follows a closed-loop feedback design where the ultrasonic sensor constantly feeds the "Measurement" back into the PID algorithm to adjust the motor "Output."
+The system follows a closed-loop feedback design where the ultrasonic sensor continuously measures the distance to the object and provides this value as the process variable (measurement) to the PID controller. The controller compared this measurement to a predefined setpoint distance and calculated the error. 
 
-<figure>
+Based on this error, the PID algorithm generated an output signal that adjusted the speed and direction. This feedback loop operated continuously to ensure real-time correction and system stability. 
 
-![IMG_9646](https://github.com/user-attachments/assets/ff9d33c1-eb24-403b-8d4a-09c03da4905e)
-*Figure 1: Photo showing the side of the completed robot assembly*
+The Arduino code implemented the PID control using the `PID_v2` library, where the proportional $K_p$, integral $K_i$, and derivative $K_d$ gains were tuned experimentally to minimize oscillations and improve response time. 
 
 
 ### Provided Code Framework
@@ -55,8 +54,15 @@ void setup() {
 ##  Results
 This section details the empirical data collected during PID tuning and the final implementation of the differential steering logic.
 
+<figure>
+
+![IMG_9646](https://github.com/user-attachments/assets/ff9d33c1-eb24-403b-8d4a-09c03da4905e)
+*Figure 1: Photo showing the side of the completed robot assembly*
+
 ### PID Tuning and Observations
-The system was tuned iteratively. We started with a low Proportional gain ($K_p$) and gradually introduced Integral ($K_i$) and Derivative ($K_d$) terms to minimize steady-state error and oscillation. The target setpoint was 20 cm.
+The system was tuned iteratively. We started with a low Proportional gain ($K_p$) and gradually added Integral ($K_i$) and Derivative ($K_d$) terms to reduce steady-state error and oscillation. The target setpoint was 20 cm.
+
+Figure 2 shows the robot during operation while maintaining a set distance from the wall. The tuning process demonstrated how each PID parameter affects system response and stability. 
 
 <figure>
 
@@ -71,8 +77,12 @@ The system was tuned iteratively. We started with a low Proportional gain ($K_p$
 | **3** | 5.0 | 11.0 | 0.0 | **Almost there:** Approached with some noticeable oscillation. |
 | **4** | 3.85 | 13.0 | 2.0 | **Final Calibration:** Optimal balance for wall following. |
 
+Overall, increasing $K_p$ improved response time but caused overshoot, while adding $K_i$ decreased the steady-state error. Including $K_D$ reduced oscillations, making the system more stable and controlled.
+
 ### Modified Code Implementation
-To achieve the **Wall Follower** goal (Part 3), the code was updated to utilize differential motor speeds. Instead of moving both wheels at a fixed speed, the PID `output` was used to offset the base speed of the left and right motors independently.
+To accomplish the wall-follower goal (Part 3), the control logic was changed to implement differential motor speeds. Instead of running both motors at the same constant speed, the PID `output` was used to dynamically adjust each motor's speed.
+
+Specifically, the output was added to one motor and subtracted from the other, allowing the robot to correct its alignment with the wall. This enables smooth, continuous adjustments. 
 
 
 
@@ -349,7 +359,11 @@ void parseData() {
 ---
 
 ##  Discussion
+
+### Note to Self for Grace: this is the point I got to for review 
+
 The PID controller allowed the robot to behave much more "human-like" in its movements compared to a simple ON/OFF switch logic. By adjusting the Proportional gain, we controlled the aggressiveness of the response. We found that adding Derivative gain was crucial for the Wall Follower part of the lab because it predicted the robot's approach speed, preventing it from crashing into the wall during high-speed maneuvers.
+ 
 
 ---
 
